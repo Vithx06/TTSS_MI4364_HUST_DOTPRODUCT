@@ -1,0 +1,81 @@
+{
+  "threads": {
+    "date": "2026-12-27T09:03:14.952026+07:00",
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3",
+    "flags": [
+      "-std=c++17",
+      "-Icommon",
+      "-O3",
+      "-march=native",
+      "-fopenmp",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic"
+    ],
+    "logical_cpus": 12,
+    "compiler": "g++ (Rev4, Built by MSYS2 project) 16.2.0",
+    "cpu": "AMD Ryzen 5 7535HS with Radeon Graphics        ",
+    "omp_env": {},
+    "matplotlib": "3.10.8",
+    "timing": {
+      "warmup": 1,
+      "repeat": 7,
+      "full_processes": 7,
+      "shuffle_seed": 4364,
+      "scope": "Each process runs one warm-up and one timed computation. total_ms excludes warm-up and elapsed_ms includes it."
+    },
+    "gpu": [
+      "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "AMD Radeon(TM) Graphics"
+    ],
+    "physical_cores": 6,
+    "ram_bytes": 16452980736,
+    "input": "Shared binary file per size, x then y (native doubles). OS cache enabled. File creation and one pre-read per size excluded.",
+    "openmp": 202111
+  },
+  "cores": {
+    "date": "2026-12-27T09:03:46.205096+07:00",
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.14.3",
+    "flags": [
+      "-std=c++17",
+      "-Icommon",
+      "-O3",
+      "-march=native",
+      "-fopenmp",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic"
+    ],
+    "logical_cpus": 12,
+    "compiler": "g++ (Rev4, Built by MSYS2 project) 16.2.0",
+    "cpu": "AMD Ryzen 5 7535HS with Radeon Graphics        ",
+    "omp_env": {},
+    "matplotlib": "3.10.8",
+    "timing": {
+      "warmup": 1,
+      "repeat": 7,
+      "full_processes": 7,
+      "shuffle_seed": 4364,
+      "scope": "Each process runs one warm-up and one timed computation. total_ms excludes warm-up and elapsed_ms includes it."
+    },
+    "gpu": [
+      "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "AMD Radeon(TM) Graphics"
+    ],
+    "physical_cores": 6,
+    "ram_bytes": 16452980736,
+    "input": "Vectors generated in RAM in each process. init_ms includes generation.",
+    "cores": {
+      "n": 32000000,
+      "counts": [
+        2,
+        4,
+        6
+      ],
+      "parallel_threads": 4
+    },
+    "openmp": 202111
+  }
+}
