@@ -12,6 +12,7 @@
 3. [Cấu trúc dự án](#3-cấu-trúc-dự-án)
 4. [Hướng dẫn chạy](#4-hướng-dẫn-chạy)
 5. [Kết quả đạt được](#5-kết-quả-đạt-được)
+6. [Giấy phép](#6-giấy-phép)
 
 ## 1. Tổng quan bài toán
 
@@ -79,3 +80,14 @@ Nhóm `cores` cần Windows và Python 64 bit cùng ít nhất 6 lõi vật lý.
 
 - Cả ba phiên bản đạt tổng cộng 214/214 lượt kiểm thử.
 - Với mỗi vectơ dài 32 triệu phần tử và 6 luồng, cả Reduction và Blocks đều tăng tốc khoảng 1,63 lần so với bản tuần tự.
+
+## 6. Giấy phép
+
+Mã nguồn do nhóm viết được phát hành theo [giấy phép MIT](LICENSE). Các thư viện sử dụng trong dự án có giấy phép riêng.
+
+| Thư viện | Mục đích sử dụng | Giấy phép |
+|---|---|---|
+| GNU libgomp | Chạy các vùng song song OpenMP | [GPL phiên bản 3 trở lên](https://gcc.gnu.org/onlinedocs/libgomp/Copying.html) kèm [GCC Runtime Library Exception 3.1](https://gcc.gnu.org/onlinedocs/libstdc++/manual/license.html) |
+| GNU libstdc++ | Cung cấp thư viện chuẩn C++ | [GPL phiên bản 3 kèm GCC Runtime Library Exception 3.1](https://gcc.gnu.org/onlinedocs/libstdc++/manual/license.html) |
+| Thư viện chuẩn Python 3.14 | Chạy kiểm thử, đo thời gian và tổng hợp số liệu | [PSF License Version 2](https://docs.python.org/3.14/license.html) |
+| Matplotlib 3.10.8 | Vẽ biểu đồ thực nghiệm | [Matplotlib License](https://matplotlib.org/3.10.8/project/license.html) |
