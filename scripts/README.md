@@ -11,8 +11,8 @@ Chạy toàn bộ bằng `python scripts/run.py all` hoặc chọn từng lệnh
 | `python scripts/run.py test seq` | Kiểm thử tuần tự |
 | `python scripts/run.py test reduction` | Kiểm thử Reduction |
 | `python scripts/run.py test blocks` | Kiểm thử chia khối |
-| `python scripts/run.py bench` | Đo hiệu năng theo kích thước dữ liệu và số luồng, gồm I/O. Tự tạo performance.png (tăng tốc, hiệu suất, băng thông) và time.png |
-| `python scripts/run.py cores` | Đo theo số lõi vật lý trên Windows 64-bit. Tự tạo `cores.png` |
+| `python scripts/run.py bench` | Đo hiệu năng theo kích thước dữ liệu và số luồng, gồm I/O. Lưu CSV và vẽ 3 hình |
+| `python scripts/run.py cores` | Đo theo số lõi vật lý trên Windows 64-bit. Lưu CSV theo lõi |
 
 ## Nguồn dữ liệu
 
@@ -24,7 +24,7 @@ Kết quả từng lệnh được lưu trong `experiments/results/`.
 
 ## Cách đo
 
-- `bench` và `cores` mặc định chạy 7 vòng, có thể chọn `--repeat 5` (tối thiểu 5). Mỗi vòng xáo trộn thứ tự cấu hình. Mỗi lượt mở tiến trình mới, chuẩn bị dữ liệu, tính làm nóng một lần rồi tính chính thức một lần.
+- `bench` và `cores` mặc định chạy 10 vòng, có thể chọn `--repeat 5` (tối thiểu 5). Mỗi vòng xáo trộn thứ tự cấu hình. Mỗi lượt mở tiến trình mới, chuẩn bị dữ liệu, tính làm nóng một lần rồi tính chính thức một lần.
 - `bench` đọc trước toàn bộ tệp một lần cho mỗi kích thước, ngoài thời gian đo. Từng lượt vẫn đọc lại tệp qua bộ nhớ đệm của hệ điều hành. `init_ms` đo cấp phát và khởi tạo hai vectơ, `io_ms` đo phần đọc tệp còn lại.
 - `cores` dùng 2, 4 và 6 lõi vật lý với 32 triệu phần tử. Tuần tự dùng 1 luồng, Reduction và Blocks dùng 4 luồng. `init_ms` gồm cấp phát và sinh dữ liệu trong RAM, `io_ms = 0`.
 
@@ -32,9 +32,10 @@ Kết quả từng lệnh được lưu trong `experiments/results/`.
 
 - `threads_raw.csv` và `cores_raw.csv` ghi từng lượt đo. Cột `warmup_ms` lưu thời gian làm nóng, `compute_ms` lưu thời gian tính chính thức. `total_ms = init_ms + io_ms + compute_ms`. `elapsed_ms` đo từ khi chuẩn bị dữ liệu đến khi tính xong trong cùng lượt, gồm cả làm nóng.
 - `threads_summary.csv` và `cores_summary.csv` dùng trung vị thời gian tính tuần tự chia cho trung vị song song để tính Speedup. Hiệu suất chia tiếp cho số luồng ở `bench` hoặc số lõi được phép dùng ở `cores`. Mốc tuần tự của `cores` dùng cùng tập lõi.
-- `time.png` đặt trung vị và min–max của thời gian tính bên trái, tổng trung bình bên phải. Vạch đen đánh dấu trung vị tính cùng dòng.
-- `bandwidth_GB_s = 16 × n / (compute_median_ms × 10⁶)`. Băng thông hiệu dụng gồm cả dữ liệu có thể nằm trong cache.
-- `environment.json` lưu môi trường theo hai mục `threads` và `cores`. Chạy riêng từng lệnh chỉ cập nhật mục tương ứng.
+- `data/` lưu CSV và môi trường đo. IQR bằng Q3 − Q1, nội suy theo phương pháp inclusive. `total_speedup` dùng trung vị tổng thời gian trên cùng cấu hình dữ liệu và giới hạn lõi.
+- `plots/speedup.png` và `plots/efficiency.png` so sánh hai thuật toán theo số luồng. `plots/time_components.png` dùng trung bình từng thành phần, mỗi kích thước có thang thời gian riêng.
+- Để lập bảng hiệu năng, chọn các dòng tuần tự và hai bản song song 6 luồng trong `data/threads_summary.csv`. Nếu tùy chỉnh `--threads` không có 6, hình thời gian dùng mức lớn nhất đã đo. Băng thông hiệu dụng bằng 16 × n / (compute_median_ms × 10⁶) GB/s, có thể bao gồm dữ liệu trong cache.
+- Để lập bảng theo lõi, chọn các dòng Reduction và Blocks trong `data/cores_summary.csv` với các cột `cores`, `mode`, `compute_median_ms`, `speedup` và `core_efficiency`.
 
 ## Thư viện và giấy phép
 
