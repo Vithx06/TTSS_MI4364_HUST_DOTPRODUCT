@@ -139,8 +139,8 @@ def run_tests(exe, selected="all"):
                 print(f"{case_id}  {label:<40} {verdict}")
 
     # Mỗi lần chạy lưu đúng các thuật toán đã chọn.
-    path = DATA.parent / "results" / "correctness.csv"
-    path.parent.mkdir(exist_ok=True)
+    path = DATA.parent / "results" / "data" / "correctness.csv"
+    path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", newline="", encoding="utf-8-sig") as file:
         writer = csv.writer(file)
         writer.writerow(["case", "mode", "threads", "expected", "actual", "status", "description", "detail"])
@@ -148,5 +148,5 @@ def run_tests(exe, selected="all"):
 
     passed = sum(row[5] == "PASS" for row in rows)
     print(f"\nĐạt {passed}/{len(rows)} lượt, lỗi {len(rows) - passed}.")
-    print("[Đã lưu] experiments/results/correctness.csv")
+    print("[Đã lưu] experiments/results/data/correctness.csv")
     return passed == len(rows)

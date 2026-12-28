@@ -13,7 +13,8 @@ import statistics
 from tempfile import TemporaryDirectory
 import subprocess
 
-OUT = Path(__file__).resolve().parents[1] / "experiments/results"
+RESULTS = Path(__file__).resolve().parents[1] / "experiments/results"
+OUT = RESULTS / "data"
 
 
 def environment(flags, repeat):
@@ -76,14 +77,16 @@ def summarize(rows):
         baseline = statistics.median(r["compute_ms"] for r in groups[n, "seq", 1])
         speedup = baseline / median
         row = dict(n=n, mode=mode, threads=p, trials=len(times),
-                   compute_median_ms=median, min_ms=min(times), max_ms=max(times),
                    speedup=speedup, efficiency=speedup / p, bandwidth_GB_s=bandwidth_gbps(n, median))
-        # Biểu đồ thời gian dùng cùng các lượt cho cả trung vị và trung bình.
+        row["total_speedup"] = (statistics.median(r["total_ms"] for r in groups[n, "seq", 1])
+                                / statistics.median(r["total_ms"] for r in samples))
         for part in ("init", "io", "compute", "total", "warmup", "elapsed"):
             values = [r[part + "_ms"] for r in samples]
+            q1, _, q3 = statistics.quantiles(values, method="inclusive")
+            row[f"{part}_iqr_ms"] = q3 - q1
             for stat, fn in [("mean", statistics.mean), ("median", statistics.median),
                              ("min", min), ("max", max)]:
-                row[f"full_{part}_{stat}_ms"] = fn(values)
+                row[f"{part}_{stat}_ms"] = fn(values)
         summary.append(row)
     return summary
 
@@ -120,6 +123,7 @@ def measure_trial(execute, trial, mode, threads, n, path=None, **config):
 def benchmark(execute, flags, sizes, threads, repeat):
     info = environment(flags, repeat)
     info["input"] = "Shared binary file per size, x then y (native doubles). OS cache enabled. File creation and one pre-read per size excluded."
+    info.update(sizes=sizes, threads=threads)
     configs = [("seq", 1)] + [(m, p) for m in ("reduction", "blocks") for p in threads]
     rows = []
     rng = random.Random(4364)
@@ -139,21 +143,12 @@ def benchmark(execute, flags, sizes, threads, repeat):
                 for mode, p in configs:
                     info["openmp"], row = measure_trial(execute, trial, mode, p, n, path)
                     rows.append(row)
-    OUT.mkdir(exist_ok=True)
+    OUT.mkdir(parents=True, exist_ok=True)
     save("threads_raw.csv", rows)
     summary = summarize(rows)
     save("threads_summary.csv", summary)
     save_environment("threads", info)
-    print(f"\n{repeat} lượt độc lập mỗi cấu hình (ms). Tổng trung bình không gồm warm-up.")
-    print("Cấu hình          Trung vị   Tăng tốc  Hiệu suất   |   Khởi tạo TB    I/O TB   Tính TB   Tổng TB")
-    for r in summary:
-        if r["mode"] == "seq":
-            print(f"n = {r['n']:,}")
-        print(f"{r['mode']:<10} {r['threads']:>3}   {r['compute_median_ms']:>10.4f} "
-              f"{r['speedup']:>8.2f}x {r['efficiency']:>10.1%}    | "
-              f"{r['full_init_mean_ms']:>10.4f} {r['full_io_mean_ms']:>10.4f} "
-              f"{r['full_compute_mean_ms']:>9.4f} {r['full_total_mean_ms']:>9.4f}")
-    print("[Đã lưu] experiments/results/  threads_raw.csv, threads_summary.csv, environment.json", flush=True)
+
     plot_threads(summary)
     plot_times(summary)
 
@@ -205,7 +200,7 @@ def plot_threads(rows):
     fig.legend(*axes[0, 0].get_legend_handles_labels(), loc="center right",
                bbox_to_anchor=(.985, .945), ncol=3, frameon=False, fontsize=11)
     fig.supxlabel("Số luồng", y=.025, color=INK, weight="bold")
-    fig.savefig(OUT / "performance.png", dpi=160)
+    fig.savefig(RESULTS / "performance.png", dpi=160)
     plt.close(fig)
 
 
@@ -239,12 +234,12 @@ def plot_times(rows):
             name = names[mode]
             labels.append(name if mode == "seq" else f"{name}  |  {r['threads']}")
             mid = r["compute_median_ms"]
-            left.errorbar(mid, y, xerr=[[mid-r["min_ms"]], [r["max_ms"]-mid]], fmt="o",
+            left.errorbar(mid, y, xerr=[[mid-r["compute_min_ms"]], [r["compute_max_ms"]-mid]], fmt="o",
                           capsize=4, color=INK, ecolor="#7096af", lw=2)
             left.text(1.0, y, f"{mid:.4f}", transform=left.get_yaxis_transform(), ha="right", va="center")
             start = 0
             for part, _, color in parts:
-                value = r[f"full_{part}_mean_ms"]
+                value = r[f"{part}_mean_ms"]
                 right.barh(y, value, left=start, color=color, height=.68)
                 start += value
             right.plot(mid, y, "|", color="black", markersize=12, markeredgewidth=1.6)
@@ -265,5 +260,5 @@ def plot_times(rows):
             ax.grid(axis="x", color="#dbe4ec")
             ax.set_axisbelow(True)
     fig.text(.03, .2/height, "Số cạnh thuật toán là số luồng.  |  Nét đứt là mốc tuần tự.  |  Vạch đen bên phải ứng với trung vị bên trái.  |  Mỗi ô có thang thời gian riêng.", color=INK)
-    fig.savefig(OUT / "time.png", dpi=150)
+    fig.savefig(RESULTS / "time.png", dpi=150)
     plt.close(fig)

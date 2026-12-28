@@ -51,11 +51,11 @@ def main():
                       choices=["all", "seq", "reduction", "blocks"],
                       help="Chọn thuật toán, mặc định chạy cả ba")
     cores = commands.add_parser("cores", help="Đo theo số lõi vật lý trên Windows")
-    cores.add_argument("--repeat", type=int, default=7)
+    cores.add_argument("--repeat", type=int, default=10)
     bench = argparse.ArgumentParser(add_help=False)
     bench.add_argument("--sizes", nargs="+", type=int, default=[100_000, 2_000_000, 32_000_000])
-    bench.add_argument("--threads", nargs="+", type=int, default=[1, 2, 4, 6, 12])
-    bench.add_argument("--repeat", type=int, default=7)
+    bench.add_argument("--threads", nargs="+", type=int, default=[1, 2, 4, 6, 8, 12])
+    bench.add_argument("--repeat", type=int, default=10)
     commands.add_parser("bench", parents=[bench], help="Đo khởi tạo, đọc tệp, tính toán và tổng thời gian")
     commands.add_parser("all", parents=[bench], help="Kiểm thử, đo hiệu năng rồi vẽ biểu đồ")
     args = parser.parse_args()
@@ -63,10 +63,10 @@ def main():
     if args.action in ("bench", "cores", "all"):
         if not 5 <= args.repeat <= 1_000_000:
             parser.error("Cần từ 5 đến 1.000.000 lượt đo sau warm-up.")
+    if args.action in ("bench", "all"):
         from importlib.util import find_spec
         if find_spec("matplotlib") is None:
             parser.error("Cần cài Matplotlib bằng lệnh python -m pip install matplotlib")
-    if args.action in ("bench", "all"):
         if len(set(args.sizes)) < 3:
             parser.error("Cần ít nhất 3 kích thước khác nhau, mỗi cấu hình ít nhất 5 lần.")
         if not all(1 <= n <= 100_000_000 for n in args.sizes):
