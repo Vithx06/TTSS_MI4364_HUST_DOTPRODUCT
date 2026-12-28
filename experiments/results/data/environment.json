@@ -1,6 +1,6 @@
 {
   "threads": {
-    "date": "2026-12-27T09:03:14.952026+07:00",
+    "date": "2026-12-28T12:09:19.964454+07:00",
     "os": "Windows-11-10.0.26300-SP0",
     "python": "3.14.3",
     "flags": [
@@ -20,8 +20,8 @@
     "matplotlib": "3.10.8",
     "timing": {
       "warmup": 1,
-      "repeat": 7,
-      "full_processes": 7,
+      "repeat": 10,
+      "full_processes": 10,
       "shuffle_seed": 4364,
       "scope": "Each process runs one warm-up and one timed computation. total_ms excludes warm-up and elapsed_ms includes it."
     },
@@ -32,10 +32,23 @@
     "physical_cores": 6,
     "ram_bytes": 16452980736,
     "input": "Shared binary file per size, x then y (native doubles). OS cache enabled. File creation and one pre-read per size excluded.",
+    "sizes": [
+      100000,
+      2000000,
+      32000000
+    ],
+    "threads": [
+      1,
+      2,
+      4,
+      6,
+      8,
+      12
+    ],
     "openmp": 202111
   },
   "cores": {
-    "date": "2026-12-27T09:03:46.205096+07:00",
+    "date": "2026-12-28T12:10:18.277906+07:00",
     "os": "Windows-11-10.0.26300-SP0",
     "python": "3.14.3",
     "flags": [
@@ -55,8 +68,8 @@
     "matplotlib": "3.10.8",
     "timing": {
       "warmup": 1,
-      "repeat": 7,
-      "full_processes": 7,
+      "repeat": 10,
+      "full_processes": 10,
       "shuffle_seed": 4364,
       "scope": "Each process runs one warm-up and one timed computation. total_ms excludes warm-up and elapsed_ms includes it."
     },
