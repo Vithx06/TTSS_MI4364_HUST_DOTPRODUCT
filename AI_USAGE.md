@@ -1,6 +1,6 @@
 # AI Usage
 
-Nhóm lựa chọn phương án áp dụng. OpenAI Codex hỗ trợ viết và chỉnh sửa mã nguồn, chạy kiểm thử, đo hiệu năng và vẽ biểu đồ theo yêu cầu của nhóm.
+Đinh Thế Vinh (nhóm 22) sử dụng OpenAI Codex để hỗ trợ viết và chỉnh sửa mã nguồn, chạy kiểm thử, đo hiệu năng, vẽ biểu đồ và biên soạn báo cáo LaTeX. Nhóm lựa chọn phương án áp dụng và kiểm chứng kết quả.
 
 ## Lịch sử
 
@@ -53,7 +53,7 @@ Nhóm lựa chọn phương án áp dụng. OpenAI Codex hỗ trợ viết và c
 - Quyết định của nhóm: Bỏ chỉ thị SIMD ở hai bản song song và dùng chung -O3, -march=native cho cả ba bản.
 - Kiểm chứng: So sánh thời gian tính khi tắt và bật lại tự động vector hóa.
 
-### 6. Đo các thành phần thời gian
+### 6. Đo các thành phần thời gian trong đợt đầu
 - Thời gian: 27/12/2026
 - Công cụ/mô hình: OpenAI Codex
 - Vấn đề: Thời gian khởi tạo, đọc tệp và tính toán cần được ghi nhận riêng.
@@ -63,7 +63,7 @@ Nhóm lựa chọn phương án áp dụng. OpenAI Codex hỗ trợ viết và c
 - Kiểm chứng: Đối chiếu tổng thời gian với tổng ba thành phần trong từng lượt đo.
 - Commit/issue liên quan: Đo hiệu năng theo số luồng và số lõi, xuất biểu đồ
 
-### 7. Khảo sát số luồng và số lõi
+### 7. Khảo sát số luồng và số lõi trong đợt đầu
 - Thời gian: 27/12/2026
 - Công cụ/mô hình: OpenAI Codex
 - Vấn đề: Hai thí nghiệm dùng cách lặp khác nhau, kết quả theo số lõi dao động giữa các lần chạy.
@@ -82,6 +82,15 @@ Nhóm lựa chọn phương án áp dụng. OpenAI Codex hỗ trợ viết và c
 - Quyết định của nhóm: Dùng biểu đồ đường theo luồng, cột nhóm theo lõi và thu gọn kết quả còn 5 tệp CSV.
 - Kiểm chứng: Vẽ lại ba biểu đồ từ CSV và đối chiếu với các ảnh đã lưu.
 - Commit/issue liên quan: Bổ sung kết quả kiểm thử, số liệu thực nghiệm và biểu đồ
+
+### 9. Đo lại hiệu năng và cập nhật biểu đồ
+- Thời gian: 28/12/2026
+- Công cụ/mô hình: OpenAI Codex
+- Vấn đề: Đợt đầu đo 7 lượt mỗi cấu hình và chưa khảo sát mức 8 luồng.
+- Tóm tắt prompt: Điều chỉnh cách đo, chạy lại hai thí nghiệm và trình bày kết quả gọn hơn.
+- Kết quả: AI hỗ trợ cập nhật script, chạy lại các phép đo, tổng hợp CSV và vẽ lại biểu đồ.
+- Quyết định của nhóm: Tăng từ 7 lên 10 lượt mỗi cấu hình và bổ sung mức 8 luồng cho Reduction và Blocks. Khi khảo sát 2, 4 và 6 lõi vật lý, giữ cố định 4 luồng cho hai bản song song.
+- Kiểm chứng: Đối chiếu 390 lượt đo theo luồng (39 cấu hình) và 90 lượt đo theo lõi (9 cấu hình) với các tệp tổng hợp. Tính lại trung vị, IQR, hệ số tăng tốc và hiệu suất từ dữ liệu từng lượt.
 
 ## Tuyên bố
 
