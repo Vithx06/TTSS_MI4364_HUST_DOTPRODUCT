@@ -1,6 +1,6 @@
 # AI Usage
 
-Đinh Thế Vinh (nhóm 22) sử dụng OpenAI Codex để hỗ trợ viết và chỉnh sửa mã nguồn, chạy kiểm thử, đo hiệu năng, vẽ biểu đồ và biên soạn báo cáo LaTeX. Nhóm lựa chọn phương án áp dụng và kiểm chứng kết quả.
+Người sử dụng: Đinh Thế Vinh, nhóm 22.
 
 ## Lịch sử
 
